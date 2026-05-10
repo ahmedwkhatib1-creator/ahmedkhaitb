@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ahmed Alkhatib — Graphic Designer</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+:root {
+  --beige: #F5ECD7;
+  --beige-mid: #EDD9B8;
+  --beige-dark: #E2C99A;
+  --yellow: #F5C800;
+  --yellow-soft: #FAD84A;
+  --yellow-dark: #C9A600;
+  --purple: #2D1B5E;
+  --purple-mid: #3D2878;
+  --purple-light: #5A459A;
+  --white: #FDFAF4;
+  --dark: #180F30;
+  --gray: #9289AD;
+  --r-sm: 16px;
+  --r-md: 28px;
+  --r-lg: 48px;
+  --r-xl: 72px;
+  --r-full: 9999px;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { background:var(--beige); color:var(--purple); font-family:'DM Sans',sans-serif; overflow-x:hidden; }
+
+/* NAV */
+nav {
+  position:fixed; top:0; left:0; right:0; z-index:200;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:1rem 3rem;
+  background:rgba(245,236,215,.9); backdrop-filter:blur(20px);
+  border-bottom:1.5px solid rgba(245,200,0,.4);
+  border-radius:0 0 var(--r-lg) var(--r-lg);
+}
+.nav-logo { font-family:'DM Serif Display',serif; font-size:1.4rem; color:var(--purple); text-decoration:none; }
+.nav-logo span { color:var(--yellow-dark); }
+.nav-links { display:flex; gap:1.5rem; list-style:none; }
+.nav-links a {
+  font-size:.82rem; font-weight:600; letter-spacing:1px; text-transform:uppercase;
+  text-decoration:none; color:var(--purple);
+  padding:.4rem .9rem; border-radius:var(--r-full); transition:all .2s;
+}
+.nav-links a:hover { background:var(--yellow); }
+
+/* HERO */
+#hero {
+  min-height:100vh; display:grid; grid-template-columns:1fr 1fr;
+  align-items:center; gap:3rem; padding:7rem 5rem 5rem;
+  position:relative; overflow:hidden;
+  background:radial-gradient(ellipse 70% 60% at 80% 40%, rgba(245,200,0,.14) 0%, transparent 70%);
+}
+.hero-text { position:relative; z-index:1; }
+.hero-tag {
+  display:inline-flex; align-items:center; gap:.5rem;
+  background:var(--yellow); color:var(--purple);
+  font-size:.72rem; font-weight:700; letter-spacing:1.5px; text-transform:uppercase;
+  padding:.45rem 1.3rem; border-radius:var(--r-full); margin-bottom:1.8rem;
+}
+.hero-tag::before { content:''; width:7px; height:7px; background:var(--purple); border-radius:50%; }
+.hero-name { font-family:'DM Serif Display',serif; font-size:clamp(3rem,5.5vw,5.2rem); line-height:1.08; }
+.hero-name em { color:var(--yellow-dark); font-style:normal; }
+.hero-sub { font-size:clamp(1rem,1.8vw,1.2rem); font-weight:300; color:var(--purple-light); letter-spacing:3px; text-transform:uppercase; margin:1.2rem 0 1.8rem; }
+.hero-desc { font-size:.98rem; line-height:1.85; color:var(--purple-mid); max-width:460px; margin-bottom:2.5rem; }
+.hero-btns { display:flex; gap:1rem; flex-wrap:wrap; }
+.btn-p {
+  background:var(--purple); color:var(--yellow); padding:.85rem 2rem;
+  font-weight:600; font-size:.85rem; border:2px solid var(--purple);
+  text-decoration:none; border-radius:var(--r-full); transition:all .25s;
+}
+.btn-p:hover { background:var(--yellow); color:var(--purple); border-color:var(--yellow); transform:translateY(-2px); box-shadow:0 8px 24px rgba(245,200,0,.35); }
+.btn-o {
+  background:transparent; color:var(--purple); padding:.85rem 2rem;
+  font-weight:600; font-size:.85rem; border:2px solid var(--purple);
+  text-decoration:none; border-radius:var(--r-full); transition:all .25s;
+}
+.btn-o:hover { background:var(--purple); color:var(--beige); transform:translateY(-2px); }
+
+/* HERO PHOTO */
+.hero-visual { position:relative; z-index:1; display:flex; justify-content:center; align-items:center; }
+.photo-ring-outer {
+  width:360px; height:360px; border-radius:50%;
+  background:conic-gradient(var(--yellow) 0deg 90deg, var(--beige-dark) 90deg 180deg, var(--purple) 180deg 270deg, var(--yellow-soft) 270deg 360deg);
+  padding:6px; animation:spin 22s linear infinite;
+}
+@keyframes spin { to { transform:rotate(360deg); } }
+.photo-ring-inner { width:100%; height:100%; border-radius:50%; background:var(--beige); padding:10px; }
+.photo-circle {
+  width:100%; height:100%; border-radius:50%; overflow:hidden;
+  background:linear-gradient(135deg, var(--purple) 0%, var(--purple-mid) 100%);
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  cursor:pointer; transition:transform .3s;
+}
+.photo-circle:hover { transform:scale(1.02); }
+.photo-circle img { width:100%; height:100%; object-fit:cover; }
+.ph-content { text-align:center; color:var(--yellow); }
+.ph-content .ph-icon { font-size:4rem; display:block; margin-bottom:.5rem; }
+.ph-content p { font-size:.75rem; letter-spacing:2px; text-transform:uppercase; color:rgba(245,236,215,.7); }
+.ph-hint { font-size:.68rem; color:rgba(245,200,0,.8); margin-top:.5rem; animation:pulse 2s ease-in-out infinite; }
+@keyframes pulse { 0%,100%{opacity:.6} 50%{opacity:1} }
+
+.hero-badge {
+  position:absolute; bottom:1rem; left:-2rem;
+  background:var(--yellow); color:var(--purple);
+  padding:1rem 1.5rem; border-radius:var(--r-md);
+  box-shadow:0 12px 32px rgba(245,200,0,.4); z-index:2;
+}
+.hero-badge strong { font-family:'DM Serif Display',serif; font-size:2.2rem; display:block; line-height:1; }
+.hero-badge span { font-size:.7rem; letter-spacing:1.5px; text-transform:uppercase; font-weight:600; }
+.hero-badge2 {
+  position:absolute; top:1rem; right:-1rem;
+  background:var(--purple); color:var(--beige);
+  padding:.8rem 1.2rem; border-radius:var(--r-md);
+  font-size:.75rem; font-weight:600; z-index:2;
+}
+.hero-badge2 strong { color:var(--yellow); display:block; font-size:1.1rem; }
+
+/* PHOTO PANEL */
+#photo-panel {
+  display:none; position:fixed; inset:0; z-index:500;
+  background:rgba(24,15,48,.87); backdrop-filter:blur(10px);
+  align-items:center; justify-content:center;
+}
+#photo-panel.open { display:flex; }
+.pp-box {
+  background:var(--white); border-radius:var(--r-lg);
+  padding:2.5rem; max-width:500px; width:90%; position:relative;
+}
+.pp-box h3 { font-family:'DM Serif Display',serif; font-size:1.8rem; color:var(--purple); margin-bottom:.4rem; }
+.pp-box > p { color:var(--gray); font-size:.88rem; margin-bottom:2rem; }
+.pp-opts { display:flex; flex-direction:column; gap:.9rem; }
+.pp-opt {
+  display:flex; align-items:center; gap:1.2rem;
+  padding:1.1rem 1.4rem; border-radius:var(--r-md);
+  border:2px solid var(--beige-dark); cursor:pointer;
+  background:var(--beige); transition:all .2s;
+}
+.pp-opt:hover { border-color:var(--yellow); background:rgba(245,200,0,.08); transform:translateX(5px); }
+.pp-opt-icon { font-size:1.7rem; }
+.pp-opt strong { display:block; color:var(--purple); font-size:.92rem; }
+.pp-opt span { font-size:.78rem; color:var(--gray); }
+.pp-close {
+  position:absolute; top:1.2rem; right:1.4rem;
+  background:var(--beige-mid); border:none; border-radius:50%;
+  width:34px; height:34px; display:flex; align-items:center; justify-content:center;
+  font-size:1rem; cursor:pointer; color:var(--purple); transition:all .2s;
+}
+.pp-close:hover { background:var(--beige-dark); }
+.url-row { display:flex; gap:.7rem; margin-top:.9rem; }
+.url-row input {
+  flex:1; padding:.72rem 1rem; border:2px solid var(--beige-dark);
+  border-radius:var(--r-sm); font-family:'DM Sans',sans-serif; font-size:.88rem;
+  outline:none; background:var(--beige); color:var(--purple); transition:border-color .2s;
+}
+.url-row input:focus { border-color:var(--yellow); }
+.url-row button {
+  background:var(--purple); color:var(--yellow); border:none;
+  padding:.72rem 1.2rem; border-radius:var(--r-sm);
+  font-weight:700; font-size:.82rem; cursor:pointer; transition:all .2s;
+}
+.url-row button:hover { background:var(--yellow-dark); color:var(--purple); }
+
+/* SECTIONS */
+section { padding:6rem 5rem; position:relative; overflow:hidden; }
+.sec-label {
+  display:inline-flex; align-items:center; gap:.6rem;
+  font-size:.7rem; font-weight:700; letter-spacing:2.5px; text-transform:uppercase;
+  color:var(--yellow-dark); margin-bottom:.8rem;
+}
+.sec-label::before { content:''; width:22px; height:2px; background:var(--yellow-dark); }
+.sec-title {
+  font-family:'DM Serif Display',serif;
+  font-size:clamp(2rem,3.5vw,3rem); color:var(--purple); margin-bottom:3rem; line-height:1.2;
+}
+.sec-title span { color:var(--yellow-dark); }
+
+/* ABOUT */
+#about { background:var(--purple); border-radius:var(--r-xl) var(--r-xl) 0 0; }
+#about .sec-label { color:rgba(245,200,0,.75); }
+#about .sec-label::before { background:rgba(245,200,0,.75); }
+#about .sec-title { color:var(--beige); }
+#about .sec-title span { color:var(--yellow); }
+.about-grid { display:grid; grid-template-columns:1.2fr 1fr; gap:5rem; align-items:start; }
+.about-text { color:rgba(245,236,215,.82); font-size:1rem; line-height:1.9; }
+.sk-wrap { margin-top:2rem; }
+.sk-wrap h4 { font-size:.68rem; letter-spacing:2px; text-transform:uppercase; color:rgba(245,200,0,.8); margin-bottom:.9rem; }
+.sk-cloud { display:flex; flex-wrap:wrap; gap:.55rem; }
+.sk-pill {
+  background:rgba(245,200,0,.1); border:1px solid rgba(245,200,0,.25);
+  color:var(--beige); padding:.42rem .95rem; border-radius:var(--r-full);
+  font-size:.78rem; font-weight:500; transition:all .2s;
+}
+.sk-pill:hover { background:rgba(245,200,0,.22); border-color:var(--yellow); }
+.sw-wrap { margin-top:1.8rem; }
+.sw-pills { display:flex; gap:.55rem; flex-wrap:wrap; margin-top:.8rem; }
+.sw-pill {
+  background:var(--yellow); color:var(--purple);
+  padding:.38rem 1.05rem; border-radius:var(--r-full);
+  font-size:.77rem; font-weight:700;
+}
+.about-info { display:flex; flex-direction:column; gap:1.5rem; }
+.info-card {
+  background:rgba(255,255,255,.05); border:1px solid rgba(245,200,0,.15);
+  border-radius:var(--r-md); padding:1.2rem 1.4rem; transition:all .2s;
+}
+.info-card:hover { background:rgba(255,255,255,.09); border-color:rgba(245,200,0,.3); }
+.info-card label { font-size:.65rem; letter-spacing:2px; text-transform:uppercase; color:var(--yellow); margin-bottom:.35rem; display:block; }
+.info-card p, .info-card a { color:var(--beige); font-size:.9rem; text-decoration:none; transition:color .2s; }
+.info-card a:hover { color:var(--yellow); }
+
+/* EXPERIENCE */
+#experience { background:var(--white); }
+.timeline { position:relative; padding-left:3rem; }
+.timeline::before {
+  content:''; position:absolute; left:0; top:0; bottom:0; width:2px;
+  background:linear-gradient(to bottom, var(--yellow), var(--beige-dark));
+  border-radius:var(--r-full);
+}
+.tl-item {
+  position:relative; padding:2.5rem 0 2.5rem 2rem;
+  border-bottom:1px solid rgba(45,27,94,.08); transition:all .3s;
+}
+.tl-item:last-child { border-bottom:none; }
+.tl-dot {
+  position:absolute; left:-3rem; top:50%; transform:translate(-50%,-50%);
+  width:14px; height:14px; border-radius:50%;
+  background:var(--yellow); border:3px solid var(--purple);
+  box-shadow:0 0 0 5px rgba(245,200,0,.18);
+}
+.tl-year { font-size:.73rem; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:var(--yellow-dark); margin-bottom:.45rem; }
+.tl-co { font-family:'DM Serif Display',serif; font-size:1.55rem; color:var(--purple); line-height:1.1; }
+.tl-role { font-size:.88rem; color:var(--gray); margin-top:.3rem; font-weight:500; }
+
+/* PORTFOLIO */
+#portfolio { background:var(--beige); }
+.tabs-wrap { display:flex; gap:.5rem; margin-bottom:3rem; flex-wrap:wrap; }
+.tab-btn {
+  background:transparent; border:2px solid rgba(45,27,94,.2);
+  border-radius:var(--r-full); cursor:pointer;
+  font-family:'DM Sans',sans-serif; font-size:.82rem; font-weight:600;
+  color:var(--gray); padding:.62rem 1.5rem; transition:all .25s;
+}
+.tab-btn.active { background:var(--purple); color:var(--yellow); border-color:var(--purple); box-shadow:0 6px 20px rgba(45,27,94,.3); }
+.tab-btn:hover:not(.active) { border-color:var(--purple); color:var(--purple); }
+.tab-panel { display:none; }
+.tab-panel.active { display:block; }
+
+.g-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(240px,1fr)); gap:1.2rem; }
+.g-grid.vgrid { grid-template-columns:repeat(auto-fill, minmax(320px,1fr)); }
+
+.g-card {
+  border-radius:var(--r-md); overflow:hidden; position:relative;
+  aspect-ratio:4/3; cursor:pointer;
+  background:var(--purple-mid);
+  box-shadow:0 4px 16px rgba(45,27,94,.12); transition:transform .3s, box-shadow .3s;
+}
+.g-card:hover { transform:translateY(-7px); box-shadow:0 18px 44px rgba(45,27,94,.22); }
+.g-card img { width:100%; height:100%; object-fit:cover; transition:transform .4s; display:block; }
+.g-card:hover img { transform:scale(1.07); }
+.g-ph {
+  width:100%; height:100%;
+  background:linear-gradient(135deg, var(--purple) 0%, var(--purple-mid) 100%);
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  color:var(--yellow); font-size:2rem; transition:transform .4s;
+}
+.g-card:hover .g-ph { transform:scale(1.05); }
+.g-ph p { color:rgba(245,236,215,.45); font-size:.68rem; letter-spacing:1.5px; text-transform:uppercase; margin-top:.4rem; }
+.g-ov {
+  position:absolute; inset:0; border-radius:var(--r-md);
+  background:linear-gradient(to top, rgba(45,27,94,.92) 0%, rgba(45,27,94,.3) 55%, transparent 100%);
+  opacity:0; transition:opacity .3s;
+  display:flex; flex-direction:column; justify-content:flex-end; padding:1.1rem;
+}
+.g-card:hover .g-ov { opacity:1; }
+.g-ov h4 { color:var(--beige); font-size:.9rem; font-weight:600; }
+.g-ov p { color:var(--yellow); font-size:.72rem; margin-top:.18rem; }
+.g-zoom {
+  position:absolute; top:.9rem; right:.9rem;
+  width:34px; height:34px; border-radius:50%;
+  background:rgba(245,200,0,.92); color:var(--purple);
+  display:flex; align-items:center; justify-content:center;
+  font-size:.85rem; transform:scale(0); transition:transform .25s;
+}
+.g-card:hover .g-zoom { transform:scale(1); }
+
+/* VIDEO CARD */
+.v-card {
+  border-radius:var(--r-md); overflow:hidden;
+  box-shadow:0 4px 20px rgba(45,27,94,.14); transition:transform .3s, box-shadow .3s; cursor:pointer;
+}
+.v-card:hover { transform:translateY(-7px); box-shadow:0 22px 50px rgba(45,27,94,.26); }
+.v-thumb {
+  position:relative; aspect-ratio:16/9; background:var(--purple); overflow:hidden;
+  border-radius:var(--r-md) var(--r-md) 0 0;
+}
+.v-thumb .g-ph { transition:transform .4s; }
+.v-card:hover .g-ph { transform:scale(1.05); }
+.v-play {
+  position:absolute; inset:0;
+  display:flex; align-items:center; justify-content:center;
+  background:rgba(45,27,94,.25); transition:background .3s;
+}
+.v-card:hover .v-play { background:rgba(45,27,94,.55); }
+.play-c {
+  width:56px; height:56px; border-radius:50%; background:var(--yellow);
+  display:flex; align-items:center; justify-content:center; font-size:1.25rem; color:var(--purple);
+  box-shadow:0 8px 24px rgba(245,200,0,.5); transition:transform .25s;
+}
+.v-card:hover .play-c { transform:scale(1.13); }
+.v-meta {
+  padding:.85rem 1rem; background:var(--white);
+  border-radius:0 0 var(--r-md) var(--r-md);
+}
+.v-meta h4 { font-size:.9rem; font-weight:600; color:var(--purple); }
+.v-meta p { font-size:.73rem; color:var(--gray); margin-top:.18rem; }
+
+.upload-zone {
+  border:2px dashed rgba(45,27,94,.22); border-radius:var(--r-md);
+  padding:2.2rem; text-align:center; cursor:pointer;
+  transition:all .25s; margin-top:1.4rem; background:rgba(245,200,0,.04);
+}
+.upload-zone:hover { border-color:var(--yellow-dark); background:rgba(245,200,0,.09); }
+.upload-zone strong { color:var(--purple); display:block; margin-bottom:.35rem; font-size:.93rem; }
+.upload-zone p { color:var(--gray); font-size:.8rem; }
+.upload-zone input { display:none; }
+
+.up-note {
+  background:rgba(245,200,0,.12); border:1px solid rgba(245,200,0,.35);
+  border-radius:var(--r-md); padding:.9rem 1.4rem;
+  font-size:.83rem; color:var(--purple-mid); margin-bottom:2rem;
+}
+.up-note strong { color:var(--purple); }
+
+.v-add-row { display:flex; gap:.8rem; flex-wrap:wrap; margin-top:1.4rem; align-items:center; }
+.v-add-row input {
+  flex:1; min-width:220px; padding:.73rem 1.1rem;
+  border:2px solid rgba(45,27,94,.2); border-radius:var(--r-full);
+  font-family:'DM Sans',sans-serif; font-size:.86rem; outline:none;
+  background:var(--white); color:var(--purple); transition:border-color .2s;
+}
+.v-add-row input:focus { border-color:var(--yellow); }
+.v-add-row button {
+  background:var(--purple); color:var(--yellow); border:none;
+  padding:.73rem 1.4rem; border-radius:var(--r-full);
+  font-weight:700; font-size:.82rem; cursor:pointer; transition:all .2s; white-space:nowrap;
+}
+.v-add-row button:hover { background:var(--yellow-dark); color:var(--purple); }
+
+/* CONTACT */
+#contact { background:var(--purple); border-radius:var(--r-xl) var(--r-xl) 0 0; margin-top:-2rem; }
+#contact .sec-label { color:rgba(245,200,0,.75); }
+#contact .sec-label::before { background:rgba(245,200,0,.75); }
+#contact .sec-title { color:var(--beige); }
+#contact .sec-title span { color:var(--yellow); }
+.c-grid { display:grid; grid-template-columns:1fr 1.2fr; gap:5rem; align-items:start; }
+.c-chips { display:flex; flex-direction:column; gap:1.1rem; }
+.c-chip {
+  display:flex; align-items:center; gap:1rem;
+  background:rgba(255,255,255,.06); border:1px solid rgba(245,200,0,.15);
+  border-radius:var(--r-md); padding:1.1rem 1.3rem; transition:all .2s;
+}
+.c-chip:hover { background:rgba(255,255,255,.1); border-color:rgba(245,200,0,.4); transform:translateX(5px); }
+.c-icon { width:42px; height:42px; border-radius:50%; background:var(--yellow); display:flex; align-items:center; justify-content:center; font-size:1.1rem; flex-shrink:0; }
+.c-lbl { font-size:.63rem; letter-spacing:2px; text-transform:uppercase; color:var(--yellow); display:block; margin-bottom:.22rem; }
+.c-val, .c-val a { color:var(--beige); font-size:.88rem; text-decoration:none; transition:color .2s; }
+.c-val a:hover { color:var(--yellow); }
+.c-form { display:flex; flex-direction:column; gap:.9rem; }
+.f-row { display:grid; grid-template-columns:1fr 1fr; gap:.9rem; }
+.c-form input, .c-form textarea {
+  background:rgba(255,255,255,.07); border:1.5px solid rgba(245,200,0,.2);
+  border-radius:var(--r-sm); color:var(--beige);
+  padding:.88rem 1.2rem; font-family:'DM Sans',sans-serif; font-size:.88rem;
+  outline:none; transition:border-color .2s; width:100%;
+}
+.c-form input::placeholder, .c-form textarea::placeholder { color:rgba(138,127,160,.6); }
+.c-form input:focus, .c-form textarea:focus { border-color:var(--yellow); background:rgba(255,255,255,.1); }
+.c-form textarea { min-height:130px; resize:vertical; }
+.btn-send {
+  background:var(--yellow); color:var(--purple); border:none;
+  padding:.95rem 2.3rem; font-family:'DM Sans',sans-serif; font-size:.88rem; font-weight:700;
+  cursor:pointer; border-radius:var(--r-full); align-self:flex-start;
+  transition:all .25s; box-shadow:0 6px 20px rgba(245,200,0,.4);
+}
+.btn-send:hover { background:var(--beige); transform:translateY(-2px); box-shadow:0 12px 32px rgba(245,200,0,.5); }
+
+/* FOOTER */
+footer {
+  background:var(--dark); color:var(--gray); padding:2rem 5rem;
+  display:flex; justify-content:space-between; align-items:center; font-size:.8rem;
+}
+footer a { color:var(--yellow); text-decoration:none; }
+
+/* LIGHTBOX */
+#lightbox { display:none; position:fixed; inset:0; z-index:1000; background:rgba(24,15,48,.97); align-items:center; justify-content:center; }
+#lightbox.open { display:flex; }
+#lightbox img { max-width:88vw; max-height:85vh; object-fit:contain; border-radius:var(--r-md); }
+.lb-close {
+  position:absolute; top:1.5rem; right:1.5rem;
+  background:var(--yellow); color:var(--purple); width:40px; height:40px; border-radius:50%;
+  border:none; font-size:1.1rem; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:transform .2s;
+}
+.lb-close:hover { transform:rotate(90deg); }
+
+/* VIDEO MODAL */
+#vModal { display:none; position:fixed; inset:0; z-index:1000; background:rgba(24,15,48,.97); align-items:center; justify-content:center; }
+#vModal.open { display:flex; }
+.m-inner { max-width:820px; width:92vw; position:relative; }
+.m-inner iframe { width:100%; aspect-ratio:16/9; border:none; border-radius:var(--r-md); }
+.m-close { position:absolute; top:-3rem; right:0; background:rgba(245,200,0,.2); color:var(--yellow); border:1px solid rgba(245,200,0,.4); border-radius:var(--r-full); padding:.4rem 1.2rem; font-size:.8rem; font-weight:600; cursor:pointer; transition:all .2s; }
+.m-close:hover { background:var(--yellow); color:var(--purple); }
+
+/* ANIMATIONS */
+@keyframes fadeUp { from{opacity:0;transform:translateY(28px)} to{opacity:1;transform:translateY(0)} }
+.fu  { animation:fadeUp .7s ease both; }
+.fu2 { animation:fadeUp .7s .12s ease both; }
+.fu3 { animation:fadeUp .7s .24s ease both; }
+.fu4 { animation:fadeUp .7s .36s ease both; }
+
+/* RESPONSIVE */
+@media(max-width:960px){
+  nav { padding:1rem 1.5rem; border-radius:0 0 var(--r-md) var(--r-md); }
+  #hero { grid-template-columns:1fr; padding:6.5rem 1.8rem 4rem; }
+  .hero-visual { order:-1; }
+  .photo-ring-outer { width:260px; height:260px; }
+  .about-grid,.c-grid { grid-template-columns:1fr; gap:3rem; }
+  section { padding:4rem 1.8rem; }
+  footer { flex-direction:column; gap:.8rem; text-align:center; padding:1.5rem; }
+  .g-grid.vgrid { grid-template-columns:1fr; }
+  .f-row { grid-template-columns:1fr; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#hero">Ahmed <span>Alkhatib</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-text">
+    <div class="hero-tag fu">Available for Work</div>
+    <h1 class="hero-name fu2">Ahmed<br><em>Alkhatib</em></h1>
+    <p class="hero-sub fu3">Graphic Designer · Video Editor</p>
+    <p class="hero-desc fu3">A creative digital media professional with 4+ years of experience transforming concepts into engaging visual content — from motion graphics and video editing to full visual identity development.</p>
+    <div class="hero-btns fu4">
+      <a href="#portfolio" class="btn-p">View Portfolio</a>
+      <a href="#contact" class="btn-o">Get in Touch</a>
+    </div>
+  </div>
+  <div class="hero-visual fu2">
+    <div style="position:relative">
+      <div class="photo-ring-outer">
+        <div class="photo-ring-inner">
+          <div class="photo-circle" id="photoCircle" onclick="openPP()" title="Click to add your photo">
+            <div class="ph-content" id="phContent">
+              <span class="ph-icon">🧑‍🎨</span>
+              <p>Ahmed Alkhatib</p>
+              <p class="ph-hint">↑ tap to add photo</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-badge"><strong>4+</strong><span>Years Experience</span></div>
+      <div class="hero-badge2"><strong>Jordan 🇯🇴</strong>Amman-based</div>
+    </div>
+  </div>
+</section>
+
+<!-- PHOTO PANEL -->
+<div id="photo-panel">
+  <div class="pp-box">
+    <button class="pp-close" onclick="closePP()">✕</button>
+    <h3>Add Your Photo</h3>
+    <p>Choose how you'd like to add your profile picture</p>
+    <div class="pp-opts">
+      <div class="pp-opt" onclick="document.getElementById('file-up').click()">
+        <span class="pp-opt-icon">📁</span>
+        <div><strong>Upload from device</strong><span>JPG, PNG, WEBP — any size</span></div>
+      </div>
+      <input type="file" id="file-up" accept="image/*" style="display:none" onchange="doFileUpload(this)">
+      <div class="pp-opt" onclick="toggleUrlRow()">
+        <span class="pp-opt-icon">🔗</span>
+        <div><strong>Paste image URL</strong><span>Any public image link (Google Drive, Dropbox, etc.)</span></div>
+      </div>
+      <div id="url-row" style="display:none">
+        <div class="url-row">
+          <input type="text" id="photo-url" placeholder="https://…/photo.jpg">
+          <button onclick="applyUrl()">Apply</button>
+        </div>
+      </div>
+      <div class="pp-opt" onclick="usePlaceholder()">
+        <span class="pp-opt-icon">✨</span>
+        <div><strong>Keep illustrated placeholder</strong><span>Stylish default while you decide</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="sec-label">Who I Am</div>
+  <h2 class="sec-title">About <span>Me</span></h2>
+  <div class="about-grid">
+    <div>
+      <p class="about-text">A creative digital media professional with 4 years of experience transforming concepts into engaging visual content. I specialise in high-impact video editing, graphic design, and full visual identity development. I look forward to applying my skills to build unique visual experiences that enhance brand equity and contribute to marketing success.</p>
+      <div class="sk-wrap">
+        <h4>Technical Skills</h4>
+        <div class="sk-cloud">
+          <span class="sk-pill">Visual Identity</span><span class="sk-pill">Motion Graphics</span>
+          <span class="sk-pill">Video Editing</span><span class="sk-pill">Photography</span>
+          <span class="sk-pill">Publications Design</span><span class="sk-pill">Social Media</span>
+          <span class="sk-pill">AI Tools</span><span class="sk-pill">Sketching</span>
+          <span class="sk-pill">Typography</span><span class="sk-pill">Color Theory</span>
+          <span class="sk-pill">Composition</span><span class="sk-pill">Design Principles</span>
+        </div>
+      </div>
+      <div class="sw-wrap">
+        <h4 style="font-size:.68rem;letter-spacing:2px;text-transform:uppercase;color:rgba(245,200,0,.8)">Software</h4>
+        <div class="sw-pills">
+          <span class="sw-pill">Illustrator</span><span class="sw-pill">Photoshop</span>
+          <span class="sw-pill">After Effects</span><span class="sw-pill">Premiere Pro</span>
+        </div>
+      </div>
+    </div>
+    <div class="about-info">
+      <div class="info-card"><label>Email</label><p><a href="mailto:ahmedwkhatib1@gmail.com">ahmedwkhatib1@gmail.com</a></p></div>
+      <div class="info-card"><label>Phone</label><p>+962 798 105 442</p></div>
+      <div class="info-card"><label>Location</label><p>Amman, Jordan 🇯🇴</p></div>
+      <div class="info-card"><label>Education</label><p>B.Sc. Animation &amp; Multimedia<br><span style="color:var(--yellow);font-size:.84rem">Philadelphia University — 2026</span></p></div>
+      <div class="info-card"><label>Languages</label><p>Arabic · English</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="sec-label">Career</div>
+  <h2 class="sec-title">Work <span>Experience</span></h2>
+  <div class="timeline">
+    <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">2020 — Present</div><div class="tl-co">Freelance</div><div class="tl-role">Graphic Designer / Video Editor</div></div>
+    <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">2023</div><div class="tl-co">Sawtalhaqnews</div><div class="tl-role">Graphic Designer / Photographer</div></div>
+    <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">2024</div><div class="tl-co">Media Keys Agency</div><div class="tl-role">Graphic Designer / Video Editor</div></div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <div class="sec-label">My Work</div>
+  <h2 class="sec-title">Portfolio <span>Gallery</span></h2>
+  <div class="up-note"><strong>💡 How to add your work:</strong> Choose a tab, upload images or paste video links. Your files appear instantly replacing the placeholders.</div>
+  <div class="tabs-wrap">
+    <button class="tab-btn active" onclick="switchTab('d',this)">🎨 Designs</button>
+    <button class="tab-btn" onclick="switchTab('v',this)">🎬 Video</button>
+    <button class="tab-btn" onclick="switchTab('p',this)">🖨️ Print</button>
+  </div>
+
+  <!-- DESIGNS -->
+  <div id="tab-d" class="tab-panel active">
+    <div class="g-grid" id="grid-d">
+      <div class="g-card" onclick="lbPh()"><div class="g-ph">🖼️<p>Design 1</p></div><div class="g-ov"><h4>Social Media Post</h4><p>Graphic Design</p></div><div class="g-zoom">🔍</div></div>
+      <div class="g-card" onclick="lbPh()"><div class="g-ph">🖼️<p>Design 2</p></div><div class="g-ov"><h4>Brand Identity</h4><p>Visual Identity</p></div><div class="g-zoom">🔍</div></div>
+      <div class="g-card" onclick="lbPh()"><div class="g-ph">🖼️<p>Design 3</p></div><div class="g-ov"><h4>Logo Design</h4><p>Graphic Design</p></div><div class="g-zoom">🔍</div></div>
+      <div class="g-card" onclick="lbPh()"><div class="g-ph">🖼️<p>Design 4</p></div><div class="g-ov"><h4>Instagram Story</h4><p>Social Media</p></div><div class="g-zoom">🔍</div></div>
+      <div class="g-card" onclick="lbPh()"><div class="g-ph">🖼️<p>Design 5</p></div><div class="g-ov"><h4>Flyer Design</h4><p>Graphic Design</p></div><div class="g-zoom">🔍</div></div>
+      <div class="g-card" onclick="lbPh()"><div class="g-ph">🖼️<p>Design 6</p></div><div class="g-ov"><h4>Banner Ad</h4><p>Digital Design</p></div><div class="g-zoom">🔍</div></div>
+      <div class="g-card" onclick="lbPh()"><div class="g-ph">🖼️<p>Design 7</p></div><div class="g-ov"><h4>Brand Guidelines</h4><p>Visual Identity</p></div><div class="g-zoom">🔍</div></div>
+      <div class="g-card" onclick="lbPh()"><div class="g-ph">🖼️<p>Design 8</p></div><div class="g-ov"><h4>Icon Set</h4><p>Illustration</p></div><div class="g-zoom">🔍</div></div>
+      <div class="g-card" onclick="lbPh()"><div class="g-ph">🖼️<p>Design 9</p></div><div class="g-ov"><h4>Infographic</h4><p>Data Design</p></div><div class="g-zoom">🔍</div></div>
+      <div class="g-card" onclick="lbPh()"><div class="g-ph">🖼️<p>Design 10</p></div><div class="g-ov"><h4>UI Design</h4><p>Digital Product</p></div><div class="g-zoom">🔍</div></div>
+      <div class="g-card" onclick="lbPh()"><div class="g-ph">🖼️<p>Design 11</p></div><div class="g-ov"><h4>Typography Poster</h4><p>Typography</p></div><div class="g-zoom">🔍</div></div>
+      <div class="g-card" onclick="lbPh()"><div class="g-ph">🖼️<p>Design 12</p></div><div class="g-ov"><h4>Album Art</h4><p>Creative Design</p></div><div class="g-zoom">🔍</div></div>
+      <div class="g-card" onclick="lbPh()"><div class="g-ph">🖼️<p>Design 13</p></div><div class="g-ov"><h4>Event Poster</h4><p>Graphic Design</p></div><div class="g-zoom">🔍</div></div>
+      <div class="g-card" onclick="lbPh()"><div class="g-ph">🖼️<p>Design 14</p></div><div class="g-ov"><h4>Business Card</h4><p>Print Design</p></div><div class="g-zoom">🔍</div></div>
+      <div class="g-card" onclick="lbPh()"><div class="g-ph">🖼️<p>Design 15</p></div><div class="g-ov"><h4>Packaging Design</h4><p>Product Design</p></div><div class="g-zoom">🔍</div></div>
+    </div>
+    <div class="upload-zone" onclick="document.getElementById('up-d').click()">
+      <input type="file" id="up-d" accept="image/*" multiple onchange="addImgs('grid-d',this.files)">
+      <strong>+ Upload Design Work</strong>
+      <p>Click to browse — images fill the placeholders</p>
+    </div>
+  </div>
+
+  <!-- VIDEO -->
+  <div id="tab-v" class="tab-panel">
+    <div class="g-grid vgrid" id="grid-v">
+      <div class="v-card" onclick="openVid('')"><div class="v-thumb"><div class="g-ph" style="aspect-ratio:16/9">🎬<p>Video 1</p></div><div class="v-play"><div class="play-c">▶</div></div></div><div class="v-meta"><h4>Motion Graphics Reel</h4><p>After Effects · 2024</p></div></div>
+      <div class="v-card" onclick="openVid('')"><div class="v-thumb"><div class="g-ph" style="aspect-ratio:16/9">🎬<p>Video 2</p></div><div class="v-play"><div class="play-c">▶</div></div></div><div class="v-meta"><h4>Brand Video Edit</h4><p>Premiere Pro · 2024</p></div></div>
+      <div class="v-card" onclick="openVid('')"><div class="v-thumb"><div class="g-ph" style="aspect-ratio:16/9">🎬<p>Video 3</p></div><div class="v-play"><div class="play-c">▶</div></div></div><div class="v-meta"><h4>Social Media Reel</h4><p>Premiere Pro · 2023</p></div></div>
+      <div class="v-card" onclick="openVid('')"><div class="v-thumb"><div class="g-ph" style="aspect-ratio:16/9">🎬<p>Video 4</p></div><div class="v-play"><div class="play-c">▶</div></div></div><div class="v-meta"><h4>Corporate Intro</h4><p>After Effects · 2023</p></div></div>
+      <div class="v-card" onclick="openVid('')"><div class="v-thumb"><div class="g-ph" style="aspect-ratio:16/9">🎬<p>Video 5</p></div><div class="v-play"><div class="play-c">▶</div></div></div><div class="v-meta"><h4>Event Highlight</h4><p>Premiere Pro · 2023</p></div></div>
+      <div class="v-card" onclick="openVid('')"><div class="v-thumb"><div class="g-ph" style="aspect-ratio:16/9">🎬<p>Video 6</p></div><div class="v-play"><div class="play-c">▶</div></div></div><div class="v-meta"><h4>Product Showcase</h4><p>After Effects · 2022</p></div></div>
+      <div class="v-card" onclick="openVid('')"><div class="v-thumb"><div class="g-ph" style="aspect-ratio:16/9">🎬<p>Video 7</p></div><div class="v-play"><div class="play-c">▶</div></div></div><div class="v-meta"><h4>Title Animation</h4><p>After Effects · 2022</p></div></div>
+      <div class="v-card" onclick="openVid('')"><div class="v-thumb"><div class="g-ph" style="aspect-ratio:16/9">🎬<p>Video 8</p></div><div class="v-play"><div class="play-c">▶</div></div></div><div class="v-meta"><h4>YouTube Intro</h4><p>Premiere Pro · 2022</p></div></div>
+      <div class="v-card" onclick="openVid('')"><div class="v-thumb"><div class="g-ph" style="aspect-ratio:16/9">🎬<p>Video 9</p></div><div class="v-play"><div class="play-c">▶</div></div></div><div class="v-meta"><h4>Documentary Edit</h4><p>Premiere Pro · 2021</p></div></div>
+      <div class="v-card" onclick="openVid('')"><div class="v-thumb"><div class="g-ph" style="aspect-ratio:16/9">🎬<p>Video 10</p></div><div class="v-play"><div class="play-c">▶</div></div></div><div class="v-meta"><h4>Promo Video</h4><p>After Effects · 2021</p></div></div>
+      <div class="v-card" onclick="openVid('')"><div class="v-thumb"><div class="g-ph" style="aspect-ratio:16/9">🎬<p>Video 11</p></div><div class="v-play"><div class="play-c">▶</div></div></div><div class="v-meta"><h4>Logo Reveal</h4><p>After Effects · 2021</p></div></div>
+      <div class="v-card" onclick="openVid('')"><div class="v-thumb"><div class="g-ph" style="aspect-ratio:16/9">🎬<p>Video 12</p></div><div class="v-play"><div class="play-c">▶</div></div></div><div class="v-meta"><h4>Short Film</h4><p>Premiere Pro · 2021</p></div></div>
+      <div class="v-card" onclick="openVid('')"><div class="v-thumb"><div class="g-ph" style="aspect-ratio:16/9">🎬<p>Video 13</p></div><div class="v-play"><div class="play-c">▶</div></div></div><div class="v-meta"><h4>Kinetic Typography</h4><p>After Effects · 2020</p></div></div>
+      <div class="v-card" onclick="openVid('')"><div class="v-thumb"><div class="g-ph" style="aspect-ratio:16/9">🎬<p>Video 14</p></div><div class="v-play"><div class="play-c">▶</div></div></div><div class="v-meta"><h4>Commercial Edit</h4><p>Premiere Pro · 2020</p></div></div>
+      <div class="v-card" onclick="openVid('')"><div class="v-thumb"><div class="g-ph" style="aspect-ratio:16/9">🎬<p>Video 15</p></div><div class="v-play"><div class="play-c">▶</div></div></div><div class="v-meta"><h4>Music Visualizer</h4><p>After Effects · 2020</p></div></div>
+    </div>
+    <div class="v-add-row">
+      <input type="text" id="v-url" placeholder="Paste YouTube or Vimeo link…">
+      <input type="text" id="v-title" placeholder="Video title" style="max-width:190px">
+      <button onclick="addVid()">＋ Add Video</button>
+    </div>
+  </div>
+
+  <!-- PRINT -->
+  <div id="tab-p" class="tab-panel">
+    <div class="g-grid" id="grid-p">
+      <div class="g-card" onclick="lbPh()"><div class="g-ph">📰<p>Print 1</p></div><div class="g-ov"><h4>Brochure Design</h4><p>Publications</p></div><div class="g-zoom">🔍</div></div>
+      <div class="g-card" onclick="lbPh()"><div class="g-ph">📰<p>Print 2</p></div><div class="g-ov"><h4>Event Poster</h4><p>Publications</p></div><div class="g-zoom">🔍</div></div>
+      <div class="g-card" onclick="lbPh()"><div class="g-ph">📰<p>Print 3</p></div><div class="g-ov"><h4>Magazine Layout</h4><p>Publications</p></div><div class="g-zoom">🔍</div></div>
+      <div class="g-card" onclick="lbPh()"><div class="g-ph">📰<p>Print 4</p></div><div class="g-ov"><h4>Newspaper Ad</h4><p>Publications</p></div><div class="g-zoom">🔍</div></div>
+      <div class="g-card" onclick="lbPh()"><div class="g-ph">📰<p>Print 5</p></div><div class="g-ov"><h4>Catalog Design</h4><p>Publications</p></div><div class="g-zoom">🔍</div></div>
+      <div class="g-card" onclick="lbPh()"><div class="g-ph">📰<p>Print 6</p></div><div class="g-ov"><h4>Annual Report</h4><p>Corporate Print</p></div><div class="g-zoom">🔍</div></div>
+      <div class="g-card" onclick="lbPh()"><div class="g-ph">📰<p>Print 7</p></div><div class="g-ov"><h4>Menu Design</h4><p>Restaurant Print</p></div><div class="g-zoom">🔍</div></div>
+      <div class="g-card" onclick="lbPh()"><div class="g-ph">📰<p>Print 8</p></div><div class="g-ov"><h4>Book Cover</h4><p>Publishing</p></div><div class="g-zoom">🔍</div></div>
+      <div class="g-card" onclick="lbPh()"><div class="g-ph">📰<p>Print 9</p></div><div class="g-ov"><h4>Packaging Box</h4><p>Product Print</p></div><div class="g-zoom">🔍</div></div>
+      <div class="g-card" onclick="lbPh()"><div class="g-ph">📰<p>Print 10</p></div><div class="g-ov"><h4>Billboard Design</h4><p>Outdoor Print</p></div><div class="g-zoom">🔍</div></div>
+      <div class="g-card" onclick="lbPh()"><div class="g-ph">📰<p>Print 11</p></div><div class="g-ov"><h4>T-Shirt Design</h4><p>Apparel Print</p></div><div class="g-zoom">🔍</div></div>
+      <div class="g-card" onclick="lbPh()"><div class="g-ph">📰<p>Print 12</p></div><div class="g-ov"><h4>Sticker Sheet</h4><p>Product Print</p></div><div class="g-zoom">🔍</div></div>
+      <div class="g-card" onclick="lbPh()"><div class="g-ph">📰<p>Print 13</p></div><div class="g-ov"><h4>Invitation Card</h4><p>Event Print</p></div><div class="g-zoom">🔍</div></div>
+      <div class="g-card" onclick="lbPh()"><div class="g-ph">📰<p>Print 14</p></div><div class="g-ov"><h4>Roll-Up Banner</h4><p>Display Print</p></div><div class="g-zoom">🔍</div></div>
+      <div class="g-card" onclick="lbPh()"><div class="g-ph">📰<p>Print 15</p></div><div class="g-ov"><h4>Certificate Design</h4><p>Corporate Print</p></div><div class="g-zoom">🔍</div></div>
+    </div>
+    <div class="upload-zone" onclick="document.getElementById('up-p').click()">
+      <input type="file" id="up-p" accept="image/*" multiple onchange="addImgs('grid-p',this.files)">
+      <strong>+ Upload Print Work</strong>
+      <p>Click to browse — JPG, PNG supported</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="sec-label">Let's Talk</div>
+  <h2 class="sec-title">Get in <span>Touch</span></h2>
+  <div class="c-grid">
+    <div class="c-chips">
+      <div class="c-chip"><div class="c-icon">✉️</div><div><span class="c-lbl">Email</span><span class="c-val"><a href="mailto:ahmedwkhatib1@gmail.com">ahmedwkhatib1@gmail.com</a></span></div></div>
+      <div class="c-chip"><div class="c-icon">📞</div><div><span class="c-lbl">Phone</span><span class="c-val"><a href="tel:+962798105442">+962 798 105 442</a></span></div></div>
+      <div class="c-chip"><div class="c-icon">📍</div><div><span class="c-lbl">Location</span><span class="c-val">Amman, Jordan</span></div></div>
+    </div>
+    <form class="c-form" onsubmit="sendMsg(event)">
+      <div class="f-row">
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Your Email" required>
+      </div>
+      <input type="text" placeholder="Subject">
+      <textarea placeholder="Your Message…" required></textarea>
+      <button type="submit" class="btn-send">Send Message ✦</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <p>© 2024 Ahmed Alkhatib — All rights reserved.</p>
+  <p>Designed with ❤️ in Amman, Jordan</p>
+</footer>
+
+<!-- LIGHTBOX -->
+<div id="lb" onclick="closeLb()">
+  <button class="lb-close">✕</button>
+  <img id="lb-img" src="" alt="">
+</div>
+
+<!-- VIDEO MODAL -->
+<div id="vModal" onclick="closeVid()">
+  <div class="m-inner" onclick="event.stopPropagation()">
+    <button class="m-close" onclick="closeVid()">✕ Close</button>
+    <iframe id="vf" src="" allowfullscreen></iframe>
+  </div>
+</div>
+
+<script>
+/* TABS */
+function switchTab(n,btn){
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+n).classList.add('active');
+  btn.classList.add('active');
+}
+
+/* PHOTO PANEL */
+function openPP(){ document.getElementById('photo-panel').classList.add('open'); }
+function closePP(){ document.getElementById('photo-panel').classList.remove('open'); }
+function setPhoto(src){
+  const c=document.getElementById('photoCircle');
+  c.innerHTML=`<img src="${src}" alt="Ahmed Alkhatib">`;
+  c.style.cursor='default'; c.onclick=null;
+  closePP();
+}
+function doFileUpload(inp){
+  if(!inp.files[0])return;
+  setPhoto(URL.createObjectURL(inp.files[0]));
+}
+function toggleUrlRow(){
+  const r=document.getElementById('url-row');
+  r.style.display=r.style.display==='none'?'block':'none';
+}
+function applyUrl(){
+  const u=document.getElementById('photo-url').value.trim();
+  if(u) setPhoto(u);
+}
+function usePlaceholder(){ closePP(); }
+
+/* GALLERY IMAGES */
+function addImgs(gridId, files){
+  const grid=document.getElementById(gridId);
+  const cards=[...grid.querySelectorAll('.g-card')];
+  let idx=0;
+  Array.from(files).forEach(file=>{
+    const url=URL.createObjectURL(file);
+    const name=file.name.replace(/\.[^.]+$/,'');
+    if(idx<cards.length){
+      const card=cards[idx];
+      card.innerHTML=`<img src="${url}" alt="${name}"><div class="g-ov"><h4>${name}</h4><p>Your Work</p></div><div class="g-zoom">🔍</div>`;
+      card.onclick=()=>openLb(url);
+      idx++;
+    } else {
+      const card=document.createElement('div');
+      card.className='g-card';
+      card.innerHTML=`<img src="${url}" alt="${name}"><div class="g-ov"><h4>${name}</h4><p>Your Work</p></div><div class="g-zoom">🔍</div>`;
+      card.onclick=()=>openLb(url);
+      grid.appendChild(card);
+    }
+  });
+}
+
+/* LIGHTBOX */
+function lbPh(){} // placeholder cards — no image yet
+function openLb(src){ document.getElementById('lb-img').src=src; document.getElementById('lb').classList.add('open'); }
+function closeLb(){ document.getElementById('lb').classList.remove('open'); }
+
+/* VIDEO */
+function addVid(){
+  const url=document.getElementById('v-url').value.trim();
+  const title=document.getElementById('v-title').value.trim()||'Video Project';
+  if(!url)return;
+  let em=url;
+  if(url.includes('youtube.com/watch')){const id=new URL(url).searchParams.get('v');em=`https://www.youtube.com/embed/${id}`;}
+  else if(url.includes('youtu.be/')){em=`https://www.youtube.com/embed/${url.split('youtu.be/')[1].split('?')[0]}`;}
+  else if(url.includes('vimeo.com/')){em=`https://player.vimeo.com/video/${url.split('vimeo.com/')[1].split('?')[0]}`;}
+  const grid=document.getElementById('grid-v');
+  const card=document.createElement('div');
+  card.className='v-card';
+  card.innerHTML=`<div class="v-thumb"><div class="g-ph" style="aspect-ratio:16/9">🎬<p>New Video</p></div><div class="v-play" onclick="openVid('${em}')"><div class="play-c">▶</div></div></div><div class="v-meta"><h4>${title}</h4><p>Added by you</p></div>`;
+  grid.insertBefore(card,grid.firstChild);
+  document.getElementById('v-url').value='';
+  document.getElementById('v-title').value='';
+}
+function openVid(src){ if(!src)return; document.getElementById('vf').src=src; document.getElementById('vModal').classList.add('open'); }
+function closeVid(){ document.getElementById('vf').src=''; document.getElementById('vModal').classList.remove('open'); }
+
+/* CONTACT */
+function sendMsg(e){
+  e.preventDefault();
+  const btn=e.target.querySelector('.btn-send');
+  btn.textContent='✓ Message Sent!'; btn.style.background='#2D1B5E'; btn.style.color='#F5C800';
+  setTimeout(()=>{btn.textContent='Send Message ✦';btn.style='';e.target.reset();},3000);
+}
+
+/* SCROLL REVEAL */
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.style.opacity='1';e.target.style.transform='translateY(0)';}});
+},{threshold:0.07});
+document.querySelectorAll('.tl-item,.info-card,.g-card,.v-card,.c-chip,.sk-pill').forEach(el=>{
+  el.style.opacity='0'; el.style.transform='translateY(18px)';
+  el.style.transition='opacity .5s ease, transform .5s ease';
+  io.observe(el);
+});
+</script>
+</body>
+</html>
